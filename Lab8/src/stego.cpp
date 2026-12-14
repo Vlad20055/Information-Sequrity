@@ -12,7 +12,6 @@ namespace stego {
 
 namespace {
 
-// Генератор SplitMix64, начальное значение - хеш FNV-1a от ключа
 class KeyStream {
 public:
     explicit KeyStream(const std::string& key) {
@@ -34,7 +33,6 @@ private:
     uint64_t state_;
 };
 
-// Блоки яркостной компоненты в псевдослучайном порядке, зависящем от ключа
 template <class Img, class Ptr>
 std::vector<Ptr> blockOrder(Img& img, const std::string& key) {
     auto& c = img.comps.at(0);
@@ -64,7 +62,6 @@ std::vector<uint8_t> withHeader(const std::vector<uint8_t>& message) {
 }
 
 void embedBit(jpeg::Block& b, int bit, int threshold) {
-    // бит 0: |C1| - |C2| >= P,   бит 1: |C2| - |C1| >= P
     int& big = bit ? b[C2] : b[C1];
     int& small = bit ? b[C1] : b[C2];
     int a = std::abs(big), s = std::abs(small);

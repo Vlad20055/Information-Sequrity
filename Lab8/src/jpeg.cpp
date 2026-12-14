@@ -48,8 +48,8 @@ void layout(Image& img) {
 // Коды Хаффмана
 
 struct Huffman {
-    std::array<int, 17> bits{};    // число кодов длины 1..16
-    std::vector<uint8_t> vals;     // символы в порядке возрастания кодов
+    std::array<int, 17> bits{};
+    std::vector<uint8_t> vals;
     int mincode[17]{}, maxcode[17]{}, valptr[17]{};
     std::array<uint32_t, 256> code{};
     std::array<int, 256> size{};
@@ -69,12 +69,11 @@ struct Huffman {
     }
 };
 
-// Построение оптимальной таблицы по частотам символов (ISO/IEC 10918-1, K.2)
 Huffman optimalTable(const std::array<long, 256>& counts) {
     long freq[257];
     int codesize[257] = {}, others[257];
     std::copy(counts.begin(), counts.end(), freq);
-    freq[256] = 1;  // резерв, чтобы не было кода из одних единиц
+    freq[256] = 1;
     std::fill(others, others + 257, -1);
     while (true) {
         int c1 = -1, c2 = -1;
@@ -107,7 +106,7 @@ Huffman optimalTable(const std::array<long, 256>& counts) {
         }
     int last = 16;
     while (bits[last] == 0) --last;
-    bits[last]--;  // убрать резервный символ
+    bits[last]--;
 
     Huffman t;
     for (int l = 1; l <= 16; ++l) t.bits[l] = bits[l];
@@ -118,8 +117,6 @@ Huffman optimalTable(const std::array<long, 256>& counts) {
     return t;
 }
 
-// ---------------------------------------------------------------------------
-// Чтение энтропийно-кодированных данных
 
 class BitReader {
 public:
@@ -166,8 +163,8 @@ private:
         if (b != 0xFF) {
             acc_ = b, ++pos_;
         } else if (pos_ + 1 < d_.size() && d_[pos_ + 1] == 0x00) {
-            acc_ = 0xFF, pos_ += 2;  // байт-заполнитель 0xFF 0x00
-        }  // иначе встретился маркер: дополняем нулями
+            acc_ = 0xFF, pos_ += 2;
+        }
     }
 
     const std::vector<uint8_t>& d_;
@@ -236,9 +233,6 @@ size_t decodeScan(Image& img, const std::vector<ScanComp>& sc,
     return br.position();
 }
 
-// ---------------------------------------------------------------------------
-// Запись
-
 class BitWriter {
 public:
     explicit BitWriter(std::vector<uint8_t>& out) : out_(out) {}
@@ -273,8 +267,6 @@ int category(int v) {
     return s;
 }
 
-// Обход всех блоков в порядке записи с выдачей символов:
-// emit(таблица 0..3 = DC0, DC1, AC0, AC1, символ, значение, число бит)
 void walk(const Image& img,
           const std::function<void(int, int, int, int)>& emit) {
     std::vector<int> pred(img.comps.size(), 0);
@@ -345,8 +337,6 @@ const std::array<std::array<double, 8>, 8>& cosTable() {
 
 }  // namespace
 
-// ---------------------------------------------------------------------------
-
 Image decode(const std::vector<uint8_t>& d) {
     auto u8 = [&](size_t p) -> int {
         if (p >= d.size()) bad("неожиданный конец файла");
@@ -408,9 +398,9 @@ Image decode(const std::vector<uint8_t>& d) {
                 p += size_t(total);
                 t.build();
             }
-        } else if (marker == 0xDD) {  // DRI
+        } else if (marker == 0xDD) {
             restart = u16(seg);
-        } else if (marker == 0xDA) {  // SOS
+        } else if (marker == 0xDA) {
             if (!frame) bad("скан до заголовка кадра");
             const int ns = u8(seg);
             std::vector<ScanComp> sc;

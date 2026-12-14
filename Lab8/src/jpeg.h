@@ -6,18 +6,16 @@
 
 namespace jpeg {
 
-// Квантованные коэффициенты ДКП блока 8x8 в построчном порядке:
-// элемент [u * 8 + v] соответствует частоте u по вертикали и v по горизонтали.
 using Block = std::array<int, 64>;
 
 extern const int ZIGZAG[64];
 
 struct Component {
     int id = 0;
-    int h = 1, v = 1;              // коэффициенты дискретизации
-    int tq = 0;                    // номер таблицы квантования
-    int blocksW = 0, blocksH = 0;  // блоки с учётом выравнивания по MCU
-    int usedW = 0, usedH = 0;      // блоки, покрывающие само изображение
+    int h = 1, v = 1;
+    int tq = 0;
+    int blocksW = 0, blocksH = 0;
+    int usedW = 0, usedH = 0;
     std::vector<Block> blocks;
 
     Block& at(int bx, int by) { return blocks[size_t(by) * blocksW + bx]; }

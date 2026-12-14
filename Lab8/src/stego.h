@@ -8,11 +8,9 @@
 
 namespace stego {
 
-// Пара среднечастотных коэффициентов ДКП, используемых методом Коха-Жао:
-// C1 = (1, 2) и C2 = (2, 1), соседние в зигзаг-порядке.
 constexpr int C1 = 1 * 8 + 2;
 constexpr int C2 = 2 * 8 + 1;
-constexpr size_t HEADER_BYTES = 8;  // длина сообщения и CRC-32
+constexpr size_t HEADER_BYTES = 8;
 
 void embedBit(jpeg::Block& b, int bit, int threshold);
 int extractBit(const jpeg::Block& b);

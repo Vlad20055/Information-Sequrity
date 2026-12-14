@@ -1,8 +1,7 @@
 /*
 cmake -S . -B build && cmake --build build -j
-./build/stego encode examples/cover.jpg examples/message.txt examples/stego.jpg    # -k ключ, -p порог
-./build/stego decode examples/stego.jpg examples/output.txt                        # -k ключ
-./build/stego test
+./build/stego encode examples/cover.jpg examples/message.txt examples/stego.jpg
+./build/stego decode examples/stego.jpg examples/output.txt
 */
 
 #include "jpeg.h"
@@ -82,7 +81,6 @@ int cmdDecode(const std::vector<std::string>& args) {
     return 0;
 }
 
-// Тестовое полутоновое изображение 256x256: плавные области и текстура
 jpeg::Image testImage() {
     const int n = 256;
     std::vector<uint8_t> px(n * n);
